@@ -1,65 +1,57 @@
-import Image from "next/image";
+import React from 'react';
+import Image from 'next/image';
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen flex flex-col">
+      {/* 1. Background Division (Half and Half) */}
+      <div className="relative flex-1 flex flex-col">
+        
+        {/* Background Colors */}
+        <div className="absolute inset-0 flex flex-col -z-10">
+          <div className="h-1/2 bg-blue-200"></div> {/* Top half color */}
+          <div className="h-1/2 bg-gray-800"></div> {/* Bottom half color */}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* 2. Top Section: Left Pic, Center Text, Right Pic */}
+        <div className="flex justify-between items-center p-10 h-1/2">
+        {/* Left Image - 25% width */}
+          <div className="w-1/4 flex justify-center">
+            <img src="/marh3.jpg" alt="Left" className="w-40 h-40 object-cover rounded-lg shadow-md" />
+          </div>
+          {/* Center Text - 50% width */}
+          <div className="w-2/4 text-center px-4 mx-auto">
+  {/* Title color changed to Blue */}
+  <h1 className="text-2xl font-bold mb-4 text-blue-700">Marhaba Properties</h1>
+  
+  {/* Description color changed to Black */}
+  <p className="text-black text-1xl max-w-2xl mx-auto leading-relaxed">
+      "Real estate market mein sahi faisla karna aksar mushkil hota hai, lekin hum 
+      yahan aapki madad ke liye maujood hain. Chahe aap apna zati ghar banana chahte hon,
+       commercial shop khareedna chahte hon ya plots mein investment ka irada rakhte hon,
+        hamari team aapko mukammal rehnumai faraham karegi. Property se mutaliq kisi bhi maslay ya
+       mashwaray ke liye
+       hamare paas zaroor ayein. Aapka faida hamari pehli tarjeeh hai."
+  </p>
+</div>
+{/* 3. Bottom Section: 3 Images Side by Side with Text */}
+{/* Right Image - 25% width */}
+          <div className="w-1/10 flex justify-center"/>
+            <img src="/marh2.jpg" alt="Right" className="w-40 h-40 object-cover rounded-lg shadow-md" />
+          </div>
+          <div className="flex justify-around items-center h-1/2 p-10 bg-black/50">
+          <div className="flex gap-4 w-full justify-center">
+            <img src="/image5.jpg" alt="Img 1" className="w-64 h-48 object-cover rounded-xl shadow-lg" />
+            <img src="/mahr1.jpg" alt="Img 2" className="w-64 h-48 object-cover rounded-xl shadow-lg" />
+            <img src="/zaibe6.jpg" alt="Img 3" className="w-64 h-48 object-cover rounded-xl shadow-lg" />
+          </div>
+        {/* 4. Footer Section: Name and Contact */}
+<div className="w-full py-6 bg-gray-600 text-blue-1200 text-center">
+  <h2 className="text-2xl font-semibold">Aurang zaib jappa</h2>
+  <p className="text-lg mt-2">WhatsApp / Contact: +92 300 2012466</p>
+</div>
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
-}
+};
